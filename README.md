@@ -1,32 +1,74 @@
 <div align="center">
 
-# Joe Kym
+# Joe Kym — Portfolio
 
-**Full-stack developer and creative technologist in Nairobi.**  
-I build dark, editorial websites and full-stack products.
+**A dark, editorial portfolio for a full-stack developer and creative technologist in Nairobi.**
 
-[**Visit the portfolio →**](https://joekym.pages.dev)
+[Live site](https://joekym.pages.dev) · [Selected work](https://joekym.pages.dev/work) · [About](https://joekym.pages.dev/about) · [Contact](https://joekym.pages.dev/contact)
 
 </div>
 
 ---
 
-### The site
+## About the site
 
-[joekym.pages.dev](https://joekym.pages.dev) is where the full story lives: selected work, the way I approach a build, and a direct way to start a project.
+This repository is the source for [joekym.pages.dev](https://joekym.pages.dev), the personal portfolio of Joe Kym. It brings together selected work, a short account of how I build, and a direct way to start a project.
 
-- **Selected work** — case studies for live products, storefronts and editorial sites, with the problem, the build and the result.
-- **A clear point of view** — dark, editorial interfaces, mobile-first performance, and design and engineering handled together.
-- **A direct next step** — a short project brief or a booked call, without a maze of forms.
+The design is dark and editorial: a near-black canvas, warm text, an electric lime accent, oversized Bricolage Grotesque display type, and motion that supports the work rather than competing with it. The site is fully responsive and respects `prefers-reduced-motion`.
 
-> I build the whole thing: the interface, the data, the deploy. One person to ask and one person accountable for whether it works.
+## Pages
 
-### Built with
+- **Home** — the introduction, selected work, services and contact call to action.
+- **Work** — the full project index with case studies for each project.
+- **About** — experience, principles and the story behind JoeKym Labs.
+- **Contact** — a brief project form with a direct email fallback.
+- **Privacy and terms** — plain-language legal pages.
 
-`React 19` · `TypeScript` · `Vite` · `Tailwind CSS` · `Cloudflare Workers`
+## Stack
 
-### Elsewhere
+- **React 19** and **TypeScript**
+- **Vite 8** with **Tailwind CSS 4**
+- **Hono** on **Cloudflare Workers**
+- **Cloudflare D1** for short-lived contact-form rate limits
+- **EmailJS** for contact-form delivery
 
-[Portfolio](https://joekym.pages.dev) · [Email](mailto:mail.jkyme@gmail.com) · [GitHub](https://github.com/JoeKym) · [X](https://x.com/JoeKym07) · [LinkedIn](https://linkedin.com/in/joekym07)
+## Run locally
 
-<sub>Nairobi, Kenya · UTC+3</sub>
+```sh
+bun install
+bun run dev
+```
+
+The app runs at `http://localhost:5173`.
+
+```sh
+bun run typecheck
+bun test tests
+bun run build
+```
+
+The production build writes static assets to `dist/client` and the Worker to `dist/portfolio/index.js`.
+
+## Project layout
+
+```text
+src/
+  app/          React pages, components and SEO helpers
+  data/         Site copy, projects, services and experience
+  worker/       Contact API, metadata rewriting and preview noindex
+tests/          API and SEO regression tests
+public/         Images and favicon
+scripts/        Post-build cleanup
+```
+
+All site copy lives in `src/data/site.ts`. Contact-form secrets are server-side only: `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID`, `EMAILJS_PUBLIC_KEY` and the optional `EMAILJS_PRIVATE_KEY`. They are never exposed to the browser or committed here.
+
+## Deployment
+
+The site is built as a Cloudflare Worker with static assets. Deploy `dist/client` and `dist/portfolio/index.js` together; the Worker handles `/api/contact`, page metadata, preview noindexing and the static asset fallback.
+
+The intended production URL is **https://joekym.pages.dev**.
+
+---
+
+<sub>Designed and built by Joe Kym · Nairobi, Kenya</sub>
