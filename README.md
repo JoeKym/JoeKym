@@ -71,4 +71,4 @@ The intended production URL is **https://joekym.pages.dev**.
 
 ---
 
-<sub>Designed and built by Joe Kym · Nairobi, Kenya</sub>
+<sub>Designed and built by Joe Kym & JoeKym Labs· Nairobi, Kenya</sub>
