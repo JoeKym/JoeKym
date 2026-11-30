@@ -89,12 +89,17 @@ test('a valid brief is forwarded to EmailJS and acknowledged', async () => {
     user_id: 'public_abc',
     accessToken: 'private_abc',
     template_params: {
-      from_name: 'Ada',
-      from_email: 'ada@example.com',
+      name: 'Ada',
+      email: 'ada@example.com',
       reply_to: 'ada@example.com',
       message: 'A storefront for a bakery.',
+      from_name: 'Ada',
+      from_email: 'ada@example.com',
     },
   })
+
+  const templateParams = (sent?.body as { template_params: Record<string, unknown> }).template_params
+  expect(String(templateParams.time)).toMatch(/^\d{1,2} [A-Z][a-z]{2} \d{4}, \d{1,2}:\d{2}\s?(am|pm) EAT$/)
 })
 
 test('a filled honeypot is rejected before EmailJS is called', async () => {

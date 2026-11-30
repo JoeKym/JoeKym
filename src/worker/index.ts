@@ -13,6 +13,16 @@ type Env = {
 }
 
 const DEFAULT_TO = 'mail.jkyme@gmail.com'
+const CONTACT_TIME_FORMAT = new Intl.DateTimeFormat('en-KE', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  hour: 'numeric',
+  minute: '2-digit',
+  hour12: true,
+  timeZone: 'Africa/Nairobi',
+  timeZoneName: 'short',
+})
 const META_PAGES = new Set(['/contact', '/support', '/privacy', '/terms'])
 const PREVIEW_HOST_SUFFIX = '-preview.freebuff.site'
 const PREVIEW_ROBOTS = 'User-agent: *\nDisallow: /\n'
@@ -200,10 +210,13 @@ app.post('/api/contact', async (c) => {
       user_id: publicKey,
       accessToken: c.env?.EMAILJS_PRIVATE_KEY,
       template_params: {
-        from_name: name,
-        from_email: email,
+        name,
+        email,
         reply_to: email,
         message,
+        time: CONTACT_TIME_FORMAT.format(new Date()),
+        from_name: name,
+        from_email: email,
       },
     }),
   }).catch(() => null)
