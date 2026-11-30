@@ -140,7 +140,7 @@ export function Footer() {
           </Reveal>
         </div>
 
-        <div className="mt-14 grid gap-8 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+        <div className="mt-14 grid gap-8 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_0.8fr]">
           <div>
             <p className="font-display text-[24px]">{site.studioName}</p>
             <p className="mt-3 max-w-xs text-[14px] leading-relaxed text-muted">Independent digital product studio in Nairobi, building websites, storefronts and full stack products.</p>
@@ -211,6 +211,14 @@ export function Footer() {
               </li>
             </ul>
           </div>
+
+          <div>
+            <p className="text-[12px] text-faint">Legal</p>
+            <ul className="mt-4 flex flex-col gap-2.5">
+              <li><Link to="/privacy" className={footerLink}>Privacy</Link></li>
+              <li><Link to="/terms" className={footerLink}>Terms</Link></li>
+            </ul>
+          </div>
         </div>
 
         <div className="mt-10 flex flex-wrap items-baseline gap-x-6 gap-y-3 border-t border-line pt-6">
@@ -233,8 +241,6 @@ export function Footer() {
         <div className="mt-6 flex flex-col gap-4 border-t border-line pt-6 text-[12px] text-faint sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {site.name}. Built in Nairobi.</p>
           <div className="flex flex-wrap items-center gap-5">
-            <Link to="/privacy" className="transition-colors duration-300 hover:text-fg">Privacy</Link>
-            <Link to="/terms" className="transition-colors duration-300 hover:text-fg">Terms</Link>
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
